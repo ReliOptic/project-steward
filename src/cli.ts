@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Command } from 'commander';
 import { z } from 'zod';
+import { createRepoProfileDraft, isProfileConfirmed, writeRepoProfileDraft } from './repository-profiler.js';
 
 const PackageJsonSchema = z.object({
   version: z.string().min(1),
@@ -39,8 +40,10 @@ export function createProgram(): Command {
   program
     .command('init')
     .description('create a Project Steward profile draft for a repository')
-    .action(() => {
-      console.log('steward init is not implemented yet.');
+    .requiredOption('--repo <owner/repo>', 'GitHub repository in owner/repo format')
+    .action((options: { repo: string }) => {
+      const profilePath = writeRepoProfileDraft(process.cwd(), createRepoProfileDraft(process.cwd(), options.repo));
+      console.log(`Created ${profilePath}`);
     });
 
   program
@@ -55,6 +58,19 @@ export function createProgram(): Command {
     .description('run configured verification commands for the current task')
     .action(() => {
       console.log('steward verify is not implemented yet.');
+    });
+
+  program
+    .command('implement')
+    .description('run an approved implementation task')
+    .action(() => {
+      if (!isProfileConfirmed(process.cwd())) {
+        console.error('Cannot implement: profile.confirmed is false in .steward/repo-profile.yml.');
+        process.exitCode = 1;
+        return;
+      }
+
+      console.log('steward implement is not implemented yet.');
     });
 
   program
