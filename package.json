@@ -1,0 +1,34 @@
+{
+  "name": "project-steward",
+  "version": "0.1.0",
+  "description": "GitHub-first project operating agent CLI.",
+  "type": "module",
+  "bin": {
+    "steward": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@octokit/rest": "^22.0.1",
+    "commander": "^14.0.3",
+    "execa": "^9.6.1",
+    "yaml": "^2.8.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  },
+  "packageManager": "pnpm@9.15.9"
+}
